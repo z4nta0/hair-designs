@@ -488,6 +488,18 @@
 
 /* What: Form Field Controls Pointer. Why: Each field div's input, select, or textarea shares the name rows' control look. How: Its rules sit in the forRowDiv region above, the first parent that uses them. */
 
+.forFieSel { /* What: Form Field Select. Why: The shared look removes the browser's own arrow, which left the dropdown looking like a plain box. How: This draws a chevron at the right and makes room for it. */
+
+
+	background-image    : url( './select-arrow.svg' );         /* What: Chevron Image. Why: The dropdown needs an arrow that matches the site. How: This reads select-arrow.svg beside this module, a chevron drawn in #716c67, the Text Muted Color role's value, written out since an SVG file can't read a custom property. */
+	background-position : right var( --spa-hor-bas ) center;   /* Spacing Horizontal Base ~= 14.572px */
+	background-repeat   : no-repeat;
+	background-size     : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */ /* What: Chevron Size. Why: The arrow should follow the visitor's text size like every other length. How: This draws it at the base rhythm step, the nearest to its 14px drawing. */
+	padding-right       : var( --spa-hor-p04 );                /* Spacing Horizontal Base Plus 4 ~= 44.876px */
+
+
+}
+
 .forFieTex { /* What: Form Field Textarea. Why: The message needs more room than a single line. How: This starts it at the p07 rhythm step tall and lets it grow only downward. */
 
 

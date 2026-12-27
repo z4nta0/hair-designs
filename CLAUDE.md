@@ -582,3 +582,11 @@ passes (126 tests) in all three.
   striped navy, so it lists those items as needing review. Measured against
   both stripes (and the quote box's 6% white overlay), the lowest is 5.30:1
   (the quote's sign-off), so all pass.
+
+## Dropdown arrow
+Done 2026-12-27, under the user-level "## Dropdown Arrows: An SVG File" rule,
+copied from TechGeek.support and tonys-toppers. The contact form's "Service
+Interested In" select (`.forFieSel`) draws `pages/home/select-arrow.svg`, a
+chevron in `#716c67`, the muted text color, faded with the turned-off field.
+Vite's `assetsInlineLimit : 0` ships it as its own file, and the security
+suite's headers check fails a `data:` source in the policy.
