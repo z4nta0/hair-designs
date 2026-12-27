@@ -281,7 +281,7 @@ function stoInfFun () : StoInfTyp | null {
 
 	actCurEle.focus(); // What: Stop Refocus Call. Why: The walk continues from this stop. How: This puts focus back where the Tab press left it.
 
-	getComputedStyle( actCurEle ).outlineWidth; // What: Style Flush Read. Why: The refocused look has to be applied before the transitions return, or turning them back on would ease into it. How: This reads a computed style, which makes the browser apply the pending change.
+	void getComputedStyle( actCurEle ).outlineWidth; // What: Style Flush Read. Why: The refocused look has to be applied before the transitions return, or turning them back on would ease into it. How: This reads a computed style, which makes the browser apply the pending change, and discards it.
 
 
 	actCurEle.style.transition = ''; // What: Transition Restore Set. Why: The stop should ease again once the comparison is done. How: This clears the inline value, handing the stop back its stylesheet's transitions.
