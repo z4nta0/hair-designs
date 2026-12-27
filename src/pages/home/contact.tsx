@@ -117,7 +117,7 @@ const SER_OPT_ARR = [ // What: Service Option Array. Why: The select lists one c
 	{ labStr : 'Color & Highlights',       valStr : 'Color and Highlights'     }, // What: Color And Highlights Option Row. Why: Color is the second service card. How: This pairs the choice's label with its value.
 	{ labStr : 'Perms & Texture',          valStr : 'Perms and Texture'        }, // What: Perms And Texture Option Row. Why: Perms and texture are the third service card. How: This pairs the choice's label with its value.
 	{ labStr : 'Special Occasion',         valStr : 'Special Occasion'         }, // What: Special Occasion Option Row. Why: Special occasion styling is the fourth service card. How: This pairs the choice's label with its value.
-	{ labStr : "Men's Cut",                valStr : "Men's Cut"                }, // What: Men's Cut Option Row. Why: Men's cuts are the fifth service card. How: This pairs the choice's label with its value.
+	{ labStr : 'Men’s Cut',                valStr : "Men's Cut"                }, // What: Men's Cut Option Row. Why: Men's cuts are the fifth service card. How: This pairs the choice's label with its value.
 	{ labStr : 'Hair Treatment',           valStr : 'Hair Treatment'           }, // What: Hair Treatment Option Row. Why: Treatments are the sixth service card. How: This pairs the choice's label with its value.
 	{ labStr : 'Other / General Question', valStr : 'Other / General Question' }  // What: Other Or General Question Option Row. Why: A visitor may want something no card names. How: This pairs the choice's label with its value.
 
@@ -489,7 +489,7 @@ function ConSecCom () : React.JSX.Element {
 					<div className={ cssModObj.conQuoDiv }>{ /* What: Contact Quote Div Element. Why: A word from the stylists closes the details. How: This sets it on a faint panel with a rose edge. */ }
 
 
-						<p className={ cssModObj.quoBodPar }>"We're your neighbors, so give us a call or stop by. We'd love to hear from you."</p>{ /* What: Quote Body Paragraph Element. Why: The stylists speak to visitors directly. How: This shows their words. */ }
+						<p className={ cssModObj.quoBodPar }>“We’re your neighbors, so give us a call or stop by. We’d love to hear from you.”</p>{ /* What: Quote Body Paragraph Element. Why: The stylists speak to visitors directly. How: This shows their words. */ }
 
 						<p className={ cssModObj.quoSigPar }>— Juli & Keeli</p>{ /* What: Quote Signature Paragraph Element. Why: The quote is signed by the stylists. How: This shows their names in script after an em dash, the copy rules' exception for a quote's attribution. */ }
 
@@ -659,7 +659,7 @@ function ConSecCom () : React.JSX.Element {
 
 										name='email'
 
-										placeholder='jane@email.com'
+										placeholder='jane@example.com'
 										type='email'
 									/>{ /* What: Form Field Input Element. Why: The form offers to take an email address. How: Its name, `email`, is kept as the form data key. */ }
 
@@ -728,7 +728,7 @@ function ConSecCom () : React.JSX.Element {
 
 										name='message'
 
-										placeholder="Tell us a little about what you're looking for…"
+										placeholder='Tell us a little about what you’re looking for…'
 										required
 									/>{ /* What: Form Field Textarea Element. Why: The form asks what the visitor is looking for. How: Its name, `message`, is kept as the form data key. */ }
 

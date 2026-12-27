@@ -25,9 +25,9 @@ import { test          } from '@playwright/test'; // What: Test. Why: Each route
  * number. The 404 page stays out of search results under a title of its own.
  * The social preview tags are complete and point at a card of the size apps
  * expect, every icon the head links to is served, and the crawler files let
- * every crawler in and list the home page, while the redirects file answers
- * every unknown address with the app. Adapted from tonys-toppers' own SEO
- * suite.
+ * every crawler in and list the home page, while llms.txt sums the salon up
+ * truthfully and the redirects file sends every unknown address to the 404
+ * page. Adapted from tonys-toppers' own SEO suite.
  *
  * Sections:
  *  - Constants
@@ -82,7 +82,7 @@ const ARE_TAG_OBJ : Record< string, string > = { // What: Area Tag Object. Why: 
 const FAC_URL_STR = 'https://www.facebook.com/hairdesignscosmetology';                      // What: Facebook URL String. Why: The structured data's sameAs has to be the Facebook page the site links to. How: This is the address both are compared with.
 const LIV_URL_STR = 'https://hairdesigns.hair/';                                            // What: Live URL String. Why: The live address is the one every public tag and file must name. How: This is the address they're compared with.
 const PRE_URL_STR = 'http://localhost:5202/';                                               // What: Preview URL String. Why: Crawlers receive the production build, which the page minifier in vite.config.ts rewrites, not the dev server's page. How: This is the address the test config's preview server answers on.
-const RED_FIL_STR = fileURLToPath( new URL( '../../public/_redirects', import.meta.url ) ); // What: Redirects File String. Why: Netlify answers an unknown address with the app only through this file's fallback rule. How: This resolves the file's path in public/.
+const RED_FIL_STR = fileURLToPath( new URL( '../../public/_redirects', import.meta.url ) ); // What: Redirects File String. Why: Netlify answers an unknown address with the 404 page only through this file's rules. How: This resolves the file's path in public/.
 
 
 
@@ -146,9 +146,9 @@ for ( const [ souNamStr, souUrlStr ] of [ [ 'dev server', '/' ], [ 'production b
 		const rawTexStr = await ( await reqCotObj.get( souUrlStr ) ).text(); // What: Raw Text String. Why: The checks read the page the way a crawler without JavaScript does. How: This fetches the source's root path and reads its HTML.
 
 
-		expect( rawTexStr ).toContain( "<title>Hair Designs | Hair Salon in Carson's Corner, Missouri</title>" );                                                                                         // What: Raw Title Assertion. Why: The title has to be the full one, not a bare site name. How: This checks the HTML carries it.
+		expect( rawTexStr ).toContain( '<title>Hair Designs | Hair Salon in Carson’s Corner, Missouri</title>' );                                                                                         // What: Raw Title Assertion. Why: The title has to be the full one, not a bare site name. How: This checks the HTML carries it.
 		expect( rawTexStr.match( /<meta name='description'/g ) ).toHaveLength( 1 ); // What: Raw Description Assertion. Why: The page should carry exactly one description for crawlers to read. How: This counts the description tags in the HTML.
-		expect( rawTexStr ).toContain( "<meta name='description' content=\"Haircuts, color, perms, and styling by Juli Wilkerson and Keeli Bryan in Carson's Corner, Missouri. By appointment only.\"" ); // What: Raw Description Text Assertion. Why: Crawlers that never run scripts read the description from the raw page, so it has to hold the full text. How: This checks the raw HTML carries the description tag with its whole content.
+		expect( rawTexStr ).toContain( "<meta name='description' content='Haircuts, color, perms, and styling by Juli Wilkerson and Keeli Bryan in Carson’s Corner, Missouri. By appointment only.'" ); // What: Raw Description Text Assertion. Why: Crawlers that never run scripts read the description from the raw page, so it has to hold the full text. How: This checks the raw HTML carries the description tag with its whole content.
 
 
 	} );
@@ -167,10 +167,10 @@ test( 'the home page names the salon, its town, and its stylists', async ( { pag
 	const desConStr = await curPagObj.locator( 'meta[name="description"]' ).getAttribute( 'content' ) ?? ''; // What: Description Content String. Why: The description's wording and length are both checked. How: This reads the tag's content, or an empty string if it's missing.
 
 
-	await expect( curPagObj ).toHaveTitle( /^Hair Designs .*Carson's Corner, Missouri$/ ); // What: Title Assertion. Why: The title should lead with the salon and name its town. How: This checks it starts with the name and ends with the town.
+	await expect( curPagObj ).toHaveTitle( /^Hair Designs .*Carson’s Corner, Missouri$/ ); // What: Title Assertion. Why: The title should lead with the salon and name its town. How: This checks it starts with the name and ends with the town.
 
 	expect( ( await curPagObj.title() ).length ).toBeLessThanOrEqual( 60 );                         // What: Title Length Assertion. Why: Search listings and link cards cut long titles off. How: This keeps it to 60 characters or fewer.
-	expect( desConStr ).toContain( "Juli Wilkerson and Keeli Bryan in Carson's Corner, Missouri" ); // What: Description Stylists Assertion. Why: The summary should say who does the work and where. How: This checks the description names both stylists and the town.
+	expect( desConStr ).toContain( 'Juli Wilkerson and Keeli Bryan in Carson’s Corner, Missouri' ); // What: Description Stylists Assertion. Why: The summary should say who does the work and where. How: This checks the description names both stylists and the town.
 	expect( desConStr.length ).toBeGreaterThanOrEqual( 120 );                                       // What: Description Minimum Assertion. Why: Link preview checkers flag a description under 120 characters as short. How: This checks it runs at least 120 characters.
 	expect( desConStr.length ).toBeLessThanOrEqual( 125 );                                          // What: Description Maximum Assertion. Why: Phones cut a summary off around 125 characters. How: This checks it stays within that.
 
@@ -225,8 +225,8 @@ test( 'the structured data matches what the page shows', async ( { page : curPag
 
 
 	expect( pagTexStr ).toContain( '417-988-6239' );                                                               // What: Phone Shown Assertion. Why: The number in the data has to be visible on the page. How: This checks the page shows it.
-	expect( salNodObj.address ).toEqual( { '@type' : 'PostalAddress', addressCountry : 'US', addressLocality : "Carson's Corner", addressRegion : 'MO', postalCode : '65668', streetAddress : '24579 State Hwy 254' } ); // What: Address Assertion. Why: The data has to give the salon's exact street address. How: This checks every part of it.
-	expect( pagTexStr ).toContain( "24579 State Hwy 254 · Carson's Corner, Mo. 65668" );                           // What: Address Shown Assertion. Why: The address in the data has to be visible on the page. How: This checks the page shows it whole.
+	expect( salNodObj.address ).toEqual( { '@type' : 'PostalAddress', addressCountry : 'US', addressLocality : 'Carson’s Corner', addressRegion : 'MO', postalCode : '65668', streetAddress : '24579 State Hwy 254' } ); // What: Address Assertion. Why: The data has to give the salon's exact street address. How: This checks every part of it.
+	expect( pagTexStr ).toContain( '24579 State Hwy 254 · Carson’s Corner, Mo. 65668' );                           // What: Address Shown Assertion. Why: The address in the data has to be visible on the page. How: This checks the page shows it whole.
 	expect( [ salNodObj.openingHours, salNodObj.openingHoursSpecification ] ).toEqual( [ undefined, undefined ] ); // What: No Hours Assertion. Why: The salon works by appointment, so the data must not claim regular hours. How: This checks the salon node carries none.
 	expect( pagTexStr ).toContain( 'By Appointment' );                                                             // What: Appointment Shown Assertion. Why: The page has to say why no hours are listed. How: This checks it shows "By Appointment".
 	expect( salNodObj.priceRange ).toBe( '$20-100' );                                                              // What: Price Range Assertion. Why: Google's rich results ask a local business for its price range, and the salon's runs from $20 to $100. How: This checks the salon node gives it in Google's own range form.
@@ -266,12 +266,13 @@ test( 'the structured data matches what the page shows', async ( { page : curPag
 
 // #region Not Found Page Checks
 
-test( 'the 404 page stays out of search results', async ( { page : curPagObj } ) => { // What: Not Found Head Test. Why: The host answers every unknown address with a 200, so the 404 page must ask not to be indexed. How: This loads an unknown address and checks its robots tag, title, description, and heading.
+test( 'the 404 page stays out of search results', async ( { page : curPagObj } ) => { // What: Not Found Head Test. Why: The host answers every unknown address with a 200, so the 404 page must ask not to be indexed. How: This loads an unknown address and checks its robots tag, canonical, title, description, and heading.
 
 
 	await curPagObj.goto( '/no-such-page' ); // What: Unknown Address Open Call. Why: Every unknown path shows the 404 page. How: This loads one.
 
 	await expect( curPagObj.locator( 'meta[name="robots"]' ) ).toHaveAttribute( 'content', 'noindex' ); // What: Noindex Assertion. Why: Search engines must leave the page out. How: This checks the robots tag.
+	await expect( curPagObj.locator( 'link[rel="canonical"]' ) ).toHaveCount( 0 );                      // What: No Canonical Assertion. Why: The home page's canonical would claim this page is a copy of it. How: This checks the page has none.
 	await expect( curPagObj ).toHaveTitle( 'Page Not Found | Hair Designs' );                           // What: Not Found Title Assertion. Why: The page needs a title of its own. How: This checks it.
 	await expect( curPagObj.locator( 'meta[name="description"]' ) ).toHaveCount( 1 );                   // What: Single Description Assertion. Why: The noindex page keeps the site's one description rather than adding a second. How: This checks there's exactly one.
 	await expect( curPagObj.getByRole( 'heading', { level : 1 } ) ).toHaveCount( 1 );                   // What: Single Heading Assertion. Why: Every page should have exactly one h1. How: This checks the 404 page has one.
@@ -296,7 +297,7 @@ test( 'the social preview tags are complete', async ( { page : curPagObj } ) => 
 
 
 	expect( Object.keys( socTagObj ) ).toEqual( expect.arrayContaining( SOC_KEY_ARR ) ); // What: Complete Tags Assertion. Why: A missing tag leaves part of the card blank. How: This checks every required key is present, allowing optional extras.
-	expect( [ socTagObj[ 'og:image' ], socTagObj[ 'og:url' ], socTagObj[ 'twitter:image' ] ] ).toEqual( [ `${ LIV_URL_STR }og-image-2.png`, LIV_URL_STR, `${ LIV_URL_STR }og-image-2.png` ] );     // What: Absolute URLs Assertion. Why: Scrapers can't resolve a relative address. How: This checks each URL tag names the live HTTPS address.
+	expect( [ socTagObj[ 'og:image' ], socTagObj[ 'og:url' ], socTagObj[ 'twitter:image' ] ] ).toEqual( [ `${ LIV_URL_STR }og-image-3.png`, LIV_URL_STR, `${ LIV_URL_STR }og-image-3.png` ] );     // What: Absolute URLs Assertion. Why: Scrapers can't resolve a relative address. How: This checks each URL tag names the live HTTPS address.
 	expect( [ socTagObj[ 'og:image:type' ], socTagObj[ 'og:image:width' ], socTagObj[ 'og:image:height' ] ] ).toEqual( [ 'image/png', '1200', '630' ] );                                           // What: Image Facts Assertion. Why: The tags have to describe the file they point at. How: This checks the type and size they give.
 	expect( [ socTagObj[ 'og:title' ], socTagObj[ 'twitter:title' ] ] ).toEqual( [ await curPagObj.title(), await curPagObj.title() ] );                                                           // What: Title Match Assertion. Why: A card should name the page the way its tab does. How: This checks both card titles match the page title.
 	expect( [ socTagObj[ 'og:description' ], socTagObj[ 'twitter:description' ] ] ).toEqual( Array( 2 ).fill( await curPagObj.locator( 'meta[name="description"]' ).getAttribute( 'content' ) ) ); // What: Description Match Assertion. Why: A card should sum the page up the way its search listing does. How: This checks both card descriptions match the page's description.
@@ -311,7 +312,7 @@ test( 'the social preview tags are complete', async ( { page : curPagObj } ) => 
 test( 'the social preview image is a 1,200x630 PNG under 300 KB', async ( { request : reqCotObj } ) => { // What: Preview Image Test. Why: The social tags promise a 1,200x630 card small enough for WhatsApp. How: This fetches the image, checks its byte count, and reads its size from the PNG's header.
 
 
-	const imaResObj = await reqCotObj.get( '/og-image-2.png' ); // What: Image Response Object. Why: The image has to exist where the tags point. How: This fetches it from the site.
+	const imaResObj = await reqCotObj.get( '/og-image-3.png' ); // What: Image Response Object. Why: The image has to exist where the tags point. How: This fetches it from the site.
 	const pngBufObj = await imaResObj.body();                   // What: PNG Buffer Object. Why: The image's size is written in its header. How: This reads the response bytes.
 
 
@@ -421,7 +422,39 @@ test( 'the sitemap lists the home page alone', async ( { request : reqCotObj } )
 
 
 
-test( 'the redirects file answers every unknown address with the app', ( { browserName : broNamStr } ) => { // What: Redirects File Test. Why: The 404 tests reach the page through Vite's own fallback, so only this file shows Netlify would serve the app, and its 404 page, for an unknown address. How: This reads public/_redirects and checks its last rule serves index.html with a 200 for every path.
+test( 'llms.txt sums up the salon as the page does', async ( { page : curPagObj, request : reqCotObj } ) => { // What: AI Summary Test. Why: An AI assistant may repeat what the file says, so it has to be real text rather than the app's page, and true to the site. How: This fetches the file and checks its type, its opening lines, its link to the home page, and its phone, address, services, and areas against the page.
+
+
+	const llmResObj = await reqCotObj.get( '/llms.txt' ); // What: Large-Language-Model Response Object. Why: The file is read the way an AI tool reads it. How: This fetches it from the site.
+	const llmTexStr = await llmResObj.text();             // What: Large-Language-Model Text String. Why: Its lines are checked as written. How: This reads the response body.
+
+
+	await curPagObj.goto( '/' ); // What: Home Open Call. Why: The file's facts are compared with the page's. How: This loads the root path.
+
+
+	const llmPhoStr = llmTexStr.match( /^- Phone: (.+)$/m )?.[ 1 ] ?? 'missing';                // What: Large-Language-Model Phone String. Why: The number is checked against the page. How: This reads the file's phone line.
+	const pagTexStr = await curPagObj.locator( 'body' ).textContent() ?? '';                    // What: Page Text String. Why: The details in the file have to be the ones the page shows. How: This reads the page's text as written.
+	const serTitArr = await curPagObj.locator( '#services' ).locator( 'h3' ).allTextContents(); // What: Service Title Array. Why: The file has to list the services the page offers. How: This reads the Services cards' headings.
+
+
+	expect( llmResObj.headers()[ 'content-type' ] ).toMatch( /^text\/plain/ );             // What: Plain Text Assertion. Why: The app's page would answer in the file's place if it went missing. How: This checks the type the server sends.
+	expect( llmTexStr ).toMatch( /^# Hair Designs\n\n> [^\n]*Carson’s Corner, Missouri/ ); // What: Opening Lines Assertion. Why: The format opens with one top heading, then a summary in a quote. How: This checks both, and that the summary names the town.
+	expect( llmTexStr ).toContain( `](${ LIV_URL_STR })` );                                // What: Home Link Assertion. Why: An assistant should be able to reach the site itself. How: This checks the file links the home page's live address.
+	expect( llmTexStr ).toContain( '24579 State Hwy 254, Carson’s Corner, Mo. 65668' );    // What: Address Assertion. Why: A wrong address would send visitors elsewhere. How: This checks the file gives the salon's street address.
+	expect( llmTexStr ).toContain( '$20 to $100' );                                        // What: Price Range Assertion. Why: The file should quote the prices the page does. How: This checks it gives the range the page's "Prices" row shows.
+	expect( llmTexStr ).toContain( FAC_URL_STR );                                          // What: Facebook Assertion. Why: The file should point to the page the site links to. How: This checks it names its address.
+	expect( pagTexStr ).toContain( llmPhoStr );                                            // What: Phone Match Assertion. Why: A wrong number would send callers elsewhere. How: This checks the page shows the file's number.
+	expect( serTitArr ).toHaveLength( 6 );                                                 // What: Service Count Assertion. Why: An empty list would pass the loop below without checking a service. How: This checks the page has six cards.
+
+
+	for ( const finTexStr of [ ...serTitArr, ...Object.values( ARE_TAG_OBJ ) ] ) expect( llmTexStr ).toContain( finTexStr ); // What: Services And Areas Loop. Why: The file has to list every service and place the page does. How: This looks for each card's title and each area tag's text in the file.
+
+
+} );
+
+
+
+test( 'the redirects file sends unknown addresses to the 404 page, with a 404 status in /.well-known/', ( { browserName : broNamStr } ) => { // What: Redirects File Test. Why: The 404 tests reach the page through Vite's own fallback, so only this file shows what Netlify serves for an unknown address, and AI tools looking for a manifest in /.well-known/ would read a page there as a broken one. How: This reads public/_redirects and checks it holds both rules, the folder's first and the catch-all last.
 
 
 	test.skip( broNamStr !== 'chromium', 'This check reads a file, which is the same in every engine, so it runs in Chromium only.' ); // What: Chromium Only Skip. Why: Reading the same file three times proves nothing more. How: This skips the check outside Chromium.
@@ -431,7 +464,7 @@ test( 'the redirects file answers every unknown address with the app', ( { brows
 	const rulLinArr = readFileSync( RED_FIL_STR, 'utf8' ).split( '\n' ).filter( ( linCurStr ) => linCurStr.trim() && !linCurStr.startsWith( '#' ) ); // What: Rule Line Array. Why: Only rules decide what Netlify serves. How: This reads the file and keeps its lines that are neither blank nor comments.
 
 
-	expect( rulLinArr.at( -1 )?.trim().split( /\s+/ ) ).toEqual( [ '/*', '/index.html', '200' ] ); // What: Fallback Rule Assertion. Why: Netlify matches rules top to bottom, so the catch-all has to come last, or it would hide every rule after it. How: This checks the last rule's path, target, and status.
+	expect( rulLinArr.map( ( linCurStr ) => linCurStr.trim().split( /\s+/ ) ) ).toEqual( [ [ '/.well-known/*', '/404.html', '404' ], [ '/*', '/404.html', '200' ] ] ); // What: Rules Assertion. Why: Netlify matches rules top to bottom, so the catch-all has to come last, or it would hide the folder's rule. How: This checks both rules' paths, targets, and statuses, in order.
 
 
 } );

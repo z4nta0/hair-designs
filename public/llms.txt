@@ -1,0 +1,18 @@
+# Hair Designs
+
+> Hair Designs is a hair salon in Carson’s Corner, Missouri, run by licensed cosmetologists Juli Wilkerson and Keeli Bryan. It offers haircuts, color, perms, and styling for women, men, and children, by appointment only.
+
+- Phone: 417-988-6239
+- Address: 24579 State Hwy 254, Carson’s Corner, Mo. 65668
+- Booking: by phone, since the site’s contact form is turned off
+- Prices: $20 to $100, depending on the service
+- Services: Cuts & Styling, Color & Highlights, Perms & Texture, Special Occasions, Men’s Cuts, and Hair Treatments
+- Service area: Hickory County, Hermitage, Pittsburg, Galmey, Wheatland, Nemo, Preston, Cross Timbers, Elkton, and Urbana
+- Facebook: https://www.facebook.com/hairdesignscosmetology
+
+## Pages
+
+- [Home](https://hairdesigns.hair/): The whole site on one page, with the salon’s services, its story, and its contact details.
+- [Services](https://hairdesigns.hair/#services): What each service covers.
+- [About](https://hairdesigns.hair/#about): Who runs the salon and who it serves.
+- [Contact](https://hairdesigns.hair/#contact): The phone number, address, prices, and service area.

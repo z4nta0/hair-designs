@@ -110,7 +110,7 @@ const SER_CAR_ARR = [ // What: Services Card Array. Why: The six cards share one
 
 		desStr    : 'Classic cuts, fades, and tapers for the gentlemen too. Everyone is welcome at Hair Designs.',
 		icoClaStr : cssModObj.carIcoSvgSage,
-		titStr    : "Men's Cuts",
+		titStr    : 'Men’s Cuts',
 
 		icoEle : <><circle className={ cssModObj.icoRinCir } cx='22' cy='22' r='20' /><path className={` ${ cssModObj.icoFilPat }   ${ cssModObj.icoFilPatSoft } `} d='M17 17 L27 17 L25 29 L19 29Z' /><line className={` ${ cssModObj.icoStrLin }   ${ cssModObj.icoStrLinBold } `} x1='14' x2='30' y1='17' y2='17' /></>
 

@@ -10,7 +10,7 @@ Live at [hairdesigns.hair](https://hairdesigns.hair/).
 - **React 19** + **TypeScript**
 - **React Router** (the home page, and a 404 page for every other address)
 - **ESLint** with typescript-eslint, and **Playwright** with axe-core for the test suites
-- Deployed on **Netlify**, which serves `index.html` for every path (`public/_redirects`) so the router can handle it
+- Deployed on **Netlify**, which serves the build's `404.html` for every path that has no file of its own (`public/_redirects`), and sends the security and caching headers in `public/_headers`
 
 ## Getting started
 
@@ -32,15 +32,16 @@ npm run typecheck  # TypeScript across src/, the configs, tests/, and design/
 
 ```bash
 npm test                    # every suite
-npm run test:accessibility  # axe-core plus scripted keyboard, naming, reflow, and motion checks
+npm run test:accessibility  # axe-core plus scripted naming, form field, keyboard, reflow, and motion checks
 npm run test:interaction    # feedback on the reachable controls, the section links and skip link, the phone menu, and the form tooltip
+npm run test:production     # what only the build adds: the logo preload, the 404 page's own raw page, and asset caching, plus the room each logo holds
 npm run test:rendering      # full-page screenshots of each page state against approved baselines
 npm run test:responsive     # both pages from 320 to 1,920px: no sideways scroll, spill, or overlap, and the Services cards' rows
 npm run test:security       # the security headers, the policy against the built site, secrets in the build, and npm audit
-npm run test:seo            # titles, descriptions, structured data, social tags, icons, robots.txt, and the sitemap
+npm run test:seo            # titles, descriptions, structured data, social tags, icons, robots.txt, the sitemap, llms.txt, and the redirects
 ```
 
-Each suite runs in Chromium, Firefox, and WebKit against its own dev server on port 5191, and the security suite against a production preview on 5202, so a dev server already running on 5173 is left alone. Reports land in `tests/output/` (git-ignored); `npx playwright show-report tests/output/report` opens the HTML report. The rendering suite's approved screenshots live in `tests/rendering/baselines/` and match to the pixel, so after a change meant to alter how the page looks, review the diff in the report, then run `npm run test:rendering -- --update-snapshots` and commit the new baselines with the change. The baselines were captured on Linux, so on macOS or Windows refresh them locally before relying on the comparison. If a browser is missing, `npx playwright install chromium firefox webkit` installs all three.
+Each suite runs in Chromium, Firefox, and WebKit against its own dev server on port 5191, and the production and security suites against a production preview on 5202, so a dev server already running on 5173 is left alone. Reports land in `tests/output/` (git-ignored); `npx playwright show-report tests/output/report` opens the HTML report. The rendering suite's approved screenshots live in `tests/rendering/baselines/` and match to the pixel, so after a change meant to alter how the page looks, review the diff in the report, then run `npm run test:rendering -- --update-snapshots` and commit the new baselines with the change. The baselines were captured on Linux, so on macOS or Windows refresh them locally before relying on the comparison. If a browser is missing, `npx playwright install chromium firefox webkit` installs all three.
 
 ## Icons and social preview
 
@@ -49,7 +50,7 @@ npm run icons     # rebuilds favicon-2.svg, favicon.ico, the PNG icons, and appl
 npm run og-image  # rebuilds the 1,200x630 social preview card from design/og-image/card.html
 ```
 
-Both render through Playwright's Chromium and write into `public/`. Apps cache a shared link's preview for days or weeks, so when the card changes, give it a new filename in `design/og-image/render.mts` (it's `og-image-2.png` today) and update the tags in `index.html` and the SEO suite to match.
+Both render through Playwright's Chromium and write into `public/`. Apps cache a shared link's preview for days or weeks, so when the card changes, give it a new filename in `design/og-image/render.mts` (it's `og-image-3.png` today) and update the tags in `index.html` and the SEO suite to match.
 
 ## Build
 
@@ -72,10 +73,11 @@ src/
 ├── app.tsx        Root component: the router, the bar, the routes, and the footer
 └── main.tsx       Entry point
 design/            The icon and social preview renderers, outside the served site
-public/            Files served at fixed addresses: the icons, the social preview card, robots.txt, sitemap.xml, and Netlify's _headers and _redirects
+public/            Files served at fixed addresses: the icons, the social preview card, robots.txt, sitemap.xml, llms.txt, and Netlify's _headers and _redirects
 tests/
 ├── accessibility/ axe-core scan and scripted checks
 ├── interaction/   control feedback, the section links and skip link, the phone menu, and the form tooltip
+├── production/    what only the production build shows
 ├── rendering/     screenshot comparisons and their baselines/
 ├── responsive/    layout checks across screen widths
 ├── security/      security headers, the policy in practice, the build, and dependencies

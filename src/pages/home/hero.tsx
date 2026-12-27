@@ -88,7 +88,10 @@ function HerSecCom () : React.JSX.Element {
 						<img
 							className={ cssModObj.herLogIma }
 
+							fetchPriority='high' // What: Fetch Priority Note. Why: The logo is the page's largest first paint. How: This asks for it ahead of other images, at the same priority as the preload vite.config adds to the built page.
+							height='220' // What: Intrinsic Size Note. Why: The welcome below it shouldn't jump down when the logo loads. How: This matches the SVG's 220 by 220 viewBox, which the stylesheet scales to the logo's own width.
 							src={ logSvgUrl }
+							width='220' // What: Intrinsic Size Note. Why: The welcome below it shouldn't jump down when the logo loads. How: This matches the SVG's 220 by 220 viewBox, which the stylesheet scales to the logo's own width.
 
 							alt='Hair Designs logo of a BOHO arrow and flower arrangement'
 						/>{ /* What: Hero Logo Image Element. Why: The logo is the hero's centerpiece. How: This shows it large on the stripes. */ }
@@ -111,7 +114,7 @@ function HerSecCom () : React.JSX.Element {
 
 						<h1 className={ cssModObj.herTitHea }>Hair<br /><em className={ cssModObj.titAccEmp }>Designs</em></h1>{ /* What: Hero Title Heading Element. Why: The salon's name is the page's main heading. How: This breaks it over two lines, the second set apart in italic. */ }
 
-						<p className={ cssModObj.herSubPar }>Cosmetology · Carson's Corner, Mo.</p>{ /* What: Hero Subheading Paragraph Element. Why: The trade and the town follow the name. How: This shows them in spaced capitals. */ }
+						<p className={ cssModObj.herSubPar }>Cosmetology · Carson’s Corner, Mo.</p>{ /* What: Hero Subheading Paragraph Element. Why: The trade and the town follow the name. How: This shows them in spaced capitals. */ }
 
 						<hr className={ cssModObj.herRulHor } />{ /* What: Hero Rule Horizontal Rule Element. Why: A short rose rule divides the name from the stylists. How: This draws it. */ }
 
@@ -207,7 +210,7 @@ function HerSecCom () : React.JSX.Element {
 
 					</svg>
 
-					<span>24579 State Hwy 254 · Carson's Corner, Mo. 65668</span>{ /* What: Address Span Element. Why: The salon's address tells visitors where to find it. How: This shows it. */ }
+					<span>24579 State Hwy 254 · Carson’s Corner, Mo. 65668</span>{ /* What: Address Span Element. Why: The salon's address tells visitors where to find it. How: This shows it. */ }
 
 
 				</div>

@@ -15,7 +15,7 @@
 
 		<meta charset='UTF-8' />                                                 <!-- What: Character Set Meta. Why: The browser has to decode the page as UTF-8 before it reads anything else. How: This sits first in the head, inside the first 1,024 bytes the browser checks. -->
 		<meta name='viewport' content='width=device-width, initial-scale=1.0' /> <!-- What: Viewport Meta. Why: Phones should lay the site out at device width instead of a zoomed-out desktop width. How: This sets the layout width to the device's and starts at no zoom. -->
-		<title>Hair Designs | Hair Salon in Carson's Corner, Missouri</title>    <!-- What: Page Title Element. Why: The tab, bookmarks, and search listings name the page by its title, and nearby visitors search for a salon by town. How: This names the salon, what it is, and its town, in under 60 characters. -->
+		<title>Hair Designs | Hair Salon in Carson’s Corner, Missouri</title>    <!-- What: Page Title Element. Why: The tab, bookmarks, and search listings name the page by its title, and nearby visitors search for a salon by town. How: This names the salon, what it is, and its town, in under 60 characters. -->
 
 		<!-- #endregion Document -->
 
@@ -23,7 +23,7 @@
 		<!-- #region Search -->
 
 		<meta name='author'      content='Hair Designs' />        <!-- What: Author Meta. Why: Search engines and link preview inspectors look for who a page belongs to, and on a real business's site that's the business itself. How: This names Hair Designs. -->
-		<meta name='description' content="Haircuts, color, perms, and styling by Juli Wilkerson and Keeli Bryan in Carson's Corner, Missouri. By appointment only." /> <!-- What: Description Meta. Why: Search listings show a short summary under the title, and it should name the services, the stylists, and the town. How: This sums up the salon in 120 characters, so phones show it whole. -->
+		<meta name='description' content='Haircuts, color, perms, and styling by Juli Wilkerson and Keeli Bryan in Carson’s Corner, Missouri. By appointment only.' /> <!-- What: Description Meta. Why: Search listings show a short summary under the title, and it should name the services, the stylists, and the town. How: This sums up the salon in 120 characters, so phones show it whole. -->
 		<link href='https://hairdesigns.hair/' rel='canonical' /> <!-- What: Canonical Link. Why: Netlify also serves the site at deploy preview and netlify.app addresses, which should all count as one page. How: This names the live address as the page's own. -->
 
 		<!-- #endregion Search -->
@@ -75,15 +75,15 @@
 
 		<!-- #region Open Graph -->
 
-		<meta property='og:description'  content="Haircuts, color, perms, and styling by Juli Wilkerson and Keeli Bryan in Carson's Corner, Missouri. By appointment only." /> <!-- What: Open Graph Description Meta. Why: A shared link shows a summary under its title. How: This repeats the page's description, which already fits the 125 characters phones show. -->
-		<meta property='og:image'        content='https://hairdesigns.hair/og-image-2.png' />                <!-- What: Open Graph Image Meta. Why: A shared link shows a preview image. How: This points at the 1,200x630 card in public/, by its absolute address. -->
-		<meta property='og:image:alt'    content="Hair Designs logo of crossed arrows and flowers above the words Hair Designs, Juli Wilkerson &amp; Keeli Bryan, Carson's Corner, Missouri." /> <!-- What: Open Graph Image Alt Meta. Why: Screen readers on social sites read the preview image's description. How: This describes what the card shows. -->
+		<meta property='og:description'  content='Haircuts, color, perms, and styling by Juli Wilkerson and Keeli Bryan in Carson’s Corner, Missouri. By appointment only.' /> <!-- What: Open Graph Description Meta. Why: A shared link shows a summary under its title. How: This repeats the page's description, which already fits the 125 characters phones show. -->
+		<meta property='og:image'        content='https://hairdesigns.hair/og-image-3.png' />                <!-- What: Open Graph Image Meta. Why: A shared link shows a preview image. How: This points at the 1,200x630 card in public/, by its absolute address. -->
+		<meta property='og:image:alt'    content='Hair Designs logo of crossed arrows and flowers above the words Hair Designs, Juli Wilkerson &amp; Keeli Bryan, Carson’s Corner, Missouri.' /> <!-- What: Open Graph Image Alt Meta. Why: Screen readers on social sites read the preview image's description. How: This describes what the card shows. -->
 		<meta property='og:image:height' content='630' />                                                    <!-- What: Open Graph Image Height Meta. Why: Sites can lay out the preview before the image loads. How: This gives the card's height. -->
 		<meta property='og:image:type'   content='image/png' />                                              <!-- What: Open Graph Image Type Meta. Why: Some apps check an image's type before fetching it. How: This names PNG, which keeps the card's stripes, line art, and text sharp at about 53 KB. -->
 		<meta property='og:image:width'  content='1200' />                                                   <!-- What: Open Graph Image Width Meta. Why: Sites can lay out the preview before the image loads. How: This gives the card's width. -->
 		<meta property='og:locale'       content='en_US' />                                                  <!-- What: Open Graph Locale Meta. Why: Sites can tell which language the page is in. How: This names US English. -->
 		<meta property='og:site_name'    content='Hair Designs' />                                           <!-- What: Open Graph Site Name Meta. Why: Previews show which site a link belongs to. How: This names the salon the way the site does everywhere. -->
-		<meta property='og:title'        content="Hair Designs | Hair Salon in Carson's Corner, Missouri" /> <!-- What: Open Graph Title Meta. Why: A shared link shows a title. How: This matches the page title. -->
+		<meta property='og:title'        content='Hair Designs | Hair Salon in Carson’s Corner, Missouri' /> <!-- What: Open Graph Title Meta. Why: A shared link shows a title. How: This matches the page title. -->
 		<meta property='og:type'         content='website' />                                                <!-- What: Open Graph Type Meta. Why: Sites shape a preview by what kind of page it is. How: This marks it a website. -->
 		<meta property='og:url'          content='https://hairdesigns.hair/' />                              <!-- What: Open Graph URL Meta. Why: Shares from any address should count as one page. How: This names the live address, matching the canonical link. -->
 
@@ -93,10 +93,10 @@
 		<!-- #region Twitter Card -->
 
 		<meta name='twitter:card'        content='summary_large_image' /> <!-- What: Twitter Card Meta. Why: X and similar sites pick a preview layout from this tag. How: This asks for the large image layout, which suits the 1,200x630 card. -->
-		<meta name='twitter:description' content="Haircuts, color, perms, and styling by Juli Wilkerson and Keeli Bryan in Carson's Corner, Missouri. By appointment only." />                   <!-- What: Twitter Description Meta. Why: The preview shows a summary. How: This repeats the page's description. -->
-		<meta name='twitter:image'       content='https://hairdesigns.hair/og-image-2.png' />                                                                                                    <!-- What: Twitter Image Meta. Why: The preview shows an image. How: This points at the same card as Open Graph. -->
-		<meta name='twitter:image:alt'   content="Hair Designs logo of crossed arrows and flowers above the words Hair Designs, Juli Wilkerson &amp; Keeli Bryan, Carson's Corner, Missouri." /> <!-- What: Twitter Image Alt Meta. Why: Screen readers read the preview image's description. How: This repeats the Open Graph alt text. -->
-		<meta name='twitter:title'       content="Hair Designs | Hair Salon in Carson's Corner, Missouri" />                                                                                     <!-- What: Twitter Title Meta. Why: The preview shows a title. How: This matches the page title. -->
+		<meta name='twitter:description' content='Haircuts, color, perms, and styling by Juli Wilkerson and Keeli Bryan in Carson’s Corner, Missouri. By appointment only.' />                   <!-- What: Twitter Description Meta. Why: The preview shows a summary. How: This repeats the page's description. -->
+		<meta name='twitter:image'       content='https://hairdesigns.hair/og-image-3.png' />                                                                                                    <!-- What: Twitter Image Meta. Why: The preview shows an image. How: This points at the same card as Open Graph. -->
+		<meta name='twitter:image:alt'   content='Hair Designs logo of crossed arrows and flowers above the words Hair Designs, Juli Wilkerson &amp; Keeli Bryan, Carson’s Corner, Missouri.' /> <!-- What: Twitter Image Alt Meta. Why: Screen readers read the preview image's description. How: This repeats the Open Graph alt text. -->
+		<meta name='twitter:title'       content='Hair Designs | Hair Salon in Carson’s Corner, Missouri' />                                                                                     <!-- What: Twitter Title Meta. Why: The preview shows a title. How: This matches the page title. -->
 
 		<!-- #endregion Twitter Card -->
 
@@ -114,13 +114,13 @@
 						"url": "https://hairdesigns.hair/",
 						"telephone": "+1-417-988-6239",
 						"logo": "https://hairdesigns.hair/favicon-2-512x512.png",
-						"image": "https://hairdesigns.hair/og-image-2.png",
+						"image": "https://hairdesigns.hair/og-image-3.png",
 						"priceRange": "$20-100",
-						"description": "Haircuts, color, perms, and styling by Juli Wilkerson and Keeli Bryan in Carson's Corner, Missouri. By appointment only.",
+						"description": "Haircuts, color, perms, and styling by Juli Wilkerson and Keeli Bryan in Carson’s Corner, Missouri. By appointment only.",
 						"address": {
 							"@type": "PostalAddress",
 							"streetAddress": "24579 State Hwy 254",
-							"addressLocality": "Carson's Corner",
+							"addressLocality": "Carson’s Corner",
 							"addressRegion": "MO",
 							"postalCode": "65668",
 							"addressCountry": "US"
@@ -211,7 +211,7 @@
 									"@type": "Offer",
 									"itemOffered": {
 										"@type": "Service",
-										"name": "Men's Cuts"
+										"name": "Men’s Cuts"
 									}
 								},
 								{

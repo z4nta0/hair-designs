@@ -264,7 +264,9 @@ function NavBarCom () : React.JSX.Element {
 					<img
 						className={ cssModObj.navLogIma }
 
+						height='220' // What: Intrinsic Size Note. Why: The bar shouldn't shift while the logo loads. How: This matches the SVG's 220 by 220 viewBox, which the stylesheet scales to the logo's own width.
 						src={ logSvgUrl }
+						width='220' // What: Intrinsic Size Note. Why: The bar shouldn't shift while the logo loads. How: This matches the SVG's 220 by 220 viewBox, which the stylesheet scales to the logo's own width.
 
 						alt=''
 					/>{ /* What: Navigation Logo Image Element. Why: The bar's brand opens with the logo. How: Its alt text is empty, since the name sits right beside it and already names the link. */ }
@@ -412,7 +414,7 @@ function NavBarCom () : React.JSX.Element {
 
 							</svg>
 
-							Find us on Facebook
+							Find us on Facebook<span className={ cssModObj.visHidSpa }> (opens in a new tab)</span>{ /* What: Visually Hidden Span Element. Why: A screen reader user should know the link leaves this tab before following it. How: This adds the note to the link's announced name without showing it. */ }
 
 
 						</a>

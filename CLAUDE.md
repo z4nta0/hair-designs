@@ -51,9 +51,9 @@ treatment. The `author` meta names the business itself.
   whose only other route is a `noindex` page): the site counts as one indexed
   page, so its canonical link stays in `index.html`, where crawlers that
   never run scripts can read it, rather than rendering from the home page's
-  code. The 404 page therefore carries the home page's canonical beside its
-  `noindex`, which is accepted, since the `noindex` keeps it out of search
-  either way.
+  code. The 404 page carries none (since 2026-12-27, replacing the home
+  page's beside its `noindex`, which PageSpeed reports as an error): it has a
+  raw page of its own, see "## Page speed".
 - **License** (added 2026-11-02): a client project under the user-level
   "## Licenses" rule, so `LICENSE.md` keeps the code Gary S. Walton's, all
   rights reserved, grants Hair Designs full use of it for their own website,
@@ -61,7 +61,7 @@ treatment. The `author` meta names the business itself.
   README ends with the Ko-fi Support section and then the License section.
   The client grant is custom wording, worth a lawyer's look before relying on
   it.
-- **Social preview and icons** (done 2026-10-12): `public/og-image-2.png`, a
+- **Social preview and icons** (done 2026-10-12): `public/og-image-3.png`, a
   1,200x630 PNG of about 53 KB, rendered from `design/og-image/card.html` by
   `npm run og-image`: the hero logo panel's navy stripes, the logo, "Hair
   Designs" in Playfair Display with "Designs" in light rose italic, "Juli
@@ -70,8 +70,9 @@ treatment. The `author` meta names the business itself.
   lands within 10%), all inside the center 630px square, with the bar's rose
   line along the foot. The stylists' line was added at the user's request
   (their choice of two mockups), which took the logo down one rhythm step to
-  about 183px; the first card was `og-image.png`, and the new name keeps apps
-  from showing their cached copy of it. A PNG rather than a
+  about 183px; the first card was `og-image.png`, and `og-image-2.png` replaced it; the
+  card became `og-image-3.png` on 2026-12-27, when its text took a curly
+  apostrophe. Each new name keeps apps from showing their cached copy. A PNG rather than a
   JPEG, since the card is flat stripes, line art, and text. `index.html`
   carries every Open Graph and Twitter tag (no `twitter:site`, since there's
   no X account), `theme-color` in the bar's navy, and the full icon set:
@@ -148,6 +149,13 @@ Built 2026-10-12 (`90d30fb`).
   designed contact form and the tooltip and legend explain it's off, and
   the quote's sign-off keeps its em dash under the user-level copy rules'
   attribution exception.
+- **Curly marks** (switched 2026-12-27, under the user-level copy rules; all
+  six font files have them): everything a visitor reads or hears, the tags,
+  structured data, `llms.txt`, and the preview card included, uses curly
+  quotes and apostrophes. The service select's `Men's Cut` value stays
+  straight, since it's a form value rather than copy.
+- **Example details** (2026-12-27): the email field's placeholder is a
+  reserved address, `jane@example.com`.
 
 ## Type scale
 Decided 2026-10-12: the root is 68.75% (11px) on every viewport, as in the
@@ -250,8 +258,8 @@ src/
   utils/                 app-agnostic helpers (motion.ts, rhythm.ts)
 ```
 Outside `src/`: `tests/` holds the Playwright suites (see "## Test
-suites"), and `public/_redirects` holds Netlify's single-page app fallback,
-replacing the old `netlify.toml`.
+suites"), and `public/_redirects` holds Netlify's rules for addresses with no
+file of their own, replacing the old `netlify.toml`.
 - **`pages/` takes the place of `tabs/`.** Each route gets its own folder, and
   a component only that page uses lives in it. The 404 page is
   `pages/not-found/`.
@@ -462,7 +470,8 @@ be scrolled into view.
 - `npm run test:accessibility`: the pre-commit accessibility scan. axe-core
   checks each state against WCAG 2.2 A and AA plus best practices
   (`axe.spec.ts`), and scripted checks (`scripted.spec.ts`) cover link and
-  button names, a Tab walk (order, traps, focus on screen, uncovered, and
+  button names (a new tab link's note included), each shown text field's label
+  and placeholder, a Tab walk (order, traps, focus on screen, uncovered, and
   visible), reflow at 320px, and motion under reduced motion. axe's "needs
   review" results are printed and attached to the report rather than failing
   the run.
@@ -478,6 +487,13 @@ be scrolled into view.
     differently about one run in four under three parallel workers, covered by
     a temporary retry. Self-hosting the fonts (`f22a2ba`) ended it: eight
     parallel runs with retries off all passed, so the retry was removed.
+- `npm run test:production`: added 2026-12-27, adapted from tonys-toppers',
+  against the same `vite preview` build as the security suite. It checks that
+  the raw page preloads the logo at high priority, that the hero uses that one
+  fetch and never fades the logo in, that every logo holds its room before its
+  file arrives at 390px and 1,440px, that `404.html` shows the 404 page
+  without the home page's canonical or preload, and, in Chromium only, that
+  `_headers` caches the built assets for a year.
 - `npm run test:responsive`: measures the home page and the 404 page at 15
   widths from 320 to 1,920px (a pixel either side of the 600px and 900px
   breakpoints included, plus 1,024 and 1,025px, where the template's root font
@@ -490,10 +506,11 @@ be scrolled into view.
   title and one description; the home page's title, description, author,
   canonical, and single h1; the structured data matched against the page's own
   text and links (phone, street address, stylists, services, price range, every
-  service area, Facebook, no hours); the 404 page's noindex, title, single
-  description, and h1; the social preview tags, the preview image's type and
-  size, the icons the head links to, and `robots.txt` and the sitemap. Adapted
-  from tonys-toppers'.
+  service area, Facebook, no hours); the 404 page's noindex, missing
+  canonical, title, single description, and h1; the social preview tags, the
+  preview image's type and size, the icons the head links to, `robots.txt`
+  and the sitemap, `llms.txt` against the page, and the two `_redirects`
+  rules. Adapted from tonys-toppers'.
 - `npm run test:interaction`: `feedback.spec.ts`, adapted from tonys-toppers',
   probes the reachable links and buttons in each state (skipping disabled ones
   and anything inert) at rest, hovered, pressed, unfocused, and
@@ -582,3 +599,54 @@ passes (126 tests) in all three.
   striped navy, so it lists those items as needing review. Measured against
   both stripes (and the quote box's 6% white overlay), the lowest is 5.30:1
   (the quote's sign-off), so all pass.
+
+## Dropdown arrow
+Done 2026-12-27, under the user-level "## Dropdown Arrows: An SVG File" rule,
+copied from TechGeek.support and tonys-toppers. The contact form's "Service
+Interested In" select (`.forFieSel`) draws `pages/home/select-arrow.svg`, a
+chevron in `#716c67`, the muted text color, faded with the turned-off field.
+Vite's `assetsInlineLimit : 0` ships it as its own file, and the security
+suite's headers check fails a `data:` source in the policy.
+
+## Page speed
+Done 2026-12-27, under the user-level "## Page Speed" rule, from PageSpeed's
+phone report on the home page (94, 100, 100, 100, and 1 of 4 in Agentic
+Browsing), on the `page-speed` branch, following reese-roofing,
+seal-and-shield, and tonys-toppers, each fix measured with Lighthouse from a
+scratch folder against the build:
+- **Every logo has its size** (`width` and `height` of 220, the SVG's own):
+  without them the hero's logo took no room until it loaded, then pushed the
+  whole welcome down, which was the report's layout shift of 0.151. It's now
+  about 0.001.
+- **The hero's logo is preloaded and no longer fades in**: `logPreFun` in
+  `vite.config.ts` preloads it at high priority, and it slides into place
+  solid, since Chrome doesn't count a fully transparent element as painted.
+  With a slow phone's network and processor really applied (Lighthouse's
+  `devtools` throttling, three runs each), the largest paint went from about
+  2.37s to 1.86s, against 2.36s with no preload.
+- **The 404 page has its own raw page**: `notPagFun` in `vite.config.ts`
+  writes `404.html`, the built `index.html` without the home page's canonical
+  and logo preload, and `_redirects` serves it for every unknown address,
+  still with a 200. The dev server drops the canonical the same way. The
+  page's bar shows the same logo file, unlike the sibling sites', but
+  preloading it there gained nothing (first paint about 1.83s against 1.79s).
+- **Fonts aren't preloaded** on either page, as in reese-roofing: they compete
+  with the script that draws the page. Preloading upright Playfair Display
+  moved the home page's first paint from about 1.86s to 2.06s and the 404
+  page's from 1.79s to 1.99s, and all six fonts took them to about 2.6s, with
+  almost no layout shift left to save.
+- **For tools**: `public/llms.txt` sums up the salon, and every
+  `/.well-known/` address answers 404. A changed phone number, address, price
+  range, service, or service area has to change in `llms.txt` too, which the
+  SEO suite checks.
+- **Also**: `_headers` lets browsers keep `/assets/` for a year, and the build
+  ships a source map, since the repository is public.
+- **Left as is**: the stylesheet blocks the first paint, since the security
+  policy rules out inlining it, and the fonts it names follow it in
+  PageSpeed's dependency tree; React and the router make up most of the
+  roughly 40 KB of script listed as unused; and the 404 page's lower SEO
+  score is its `noindex` working as intended. The live page carries no script
+  from Netlify (checked with a browser's user agent).
+- **Result**: Lighthouse's simulated run, the kind PageSpeed reports, scores
+  the home page 99 to 100 for performance and 100 for everything else, agent
+  checks included.

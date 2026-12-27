@@ -678,6 +678,19 @@
 
 }
 
+.visHidSpa { /* What: Visually Hidden Span. Why: The Facebook link's new tab note is for screen reader users only. How: This shrinks the span to a clipped single pixel, out of view but still read aloud. */
+
+
+	clip-path   : inset( 50% );
+	height      : 1px;
+	overflow    : hidden;
+	position    : absolute;
+	white-space : nowrap;
+	width       : 1px;
+
+
+}
+
 /* #endregion menFacAnc */
 
 /* #endregion menExtDiv */

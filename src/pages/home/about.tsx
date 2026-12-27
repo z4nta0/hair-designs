@@ -85,7 +85,9 @@ function AboSecCom () : React.JSX.Element {
 						<img
 							className={ cssModObj.aboLogIma }
 
+							height='220' // What: Intrinsic Size Note. Why: The card shouldn't shift while the logo loads. How: This matches the SVG's 220 by 220 viewBox, which the stylesheet scales to the logo's own width.
 							src={ logSvgUrl }
+							width='220' // What: Intrinsic Size Note. Why: The card shouldn't shift while the logo loads. How: This matches the SVG's 220 by 220 viewBox, which the stylesheet scales to the logo's own width.
 
 							alt='Hair Designs logo of a BOHO arrow and flower arrangement'
 						/>{ /* What: About Logo Image Element. Why: The card opens with the logo. How: This shows it above the names. */ }
@@ -114,11 +116,11 @@ function AboSecCom () : React.JSX.Element {
 
 				<hr className={ cssModObj.secRulHor } />{ /* What: Section Rule Horizontal Rule Element. Why: A short rose rule underlines the heading. How: This draws it. */ }
 
-				<p className={ cssModObj.aboBodPar }>Tucked along State Hwy 254 in Carson's Corner, Missouri, Hair Designs is a family-run salon with heart. Juli Wilkerson and Keeli Bryan bring years of professional cosmetology experience right to your neighborhood with no big-city drive required.</p>{ /* What: About Body Paragraph Element. Why: The story opens with where the salon is and who runs it. How: This shows the first paragraph. */ }
+				<p className={ cssModObj.aboBodPar }>Tucked along State Hwy 254 in Carson’s Corner, Missouri, Hair Designs is a family-run salon with heart. Juli Wilkerson and Keeli Bryan bring years of professional cosmetology experience right to your neighborhood with no big-city drive required.</p>{ /* What: About Body Paragraph Element. Why: The story opens with where the salon is and who runs it. How: This shows the first paragraph. */ }
 
-				<p className={ cssModObj.aboBodPar }>Whether you're coming in for a quick trim or a complete color transformation, you'll be welcomed like a neighbor, because you are one. We take pride in listening to what you want and delivering results you'll love.</p>{ /* What: About Body Paragraph Element. Why: The story turns to how clients are treated. How: This shows the second paragraph. */ }
+				<p className={ cssModObj.aboBodPar }>Whether you’re coming in for a quick trim or a complete color transformation, you’ll be welcomed like a neighbor, because you are one. We take pride in listening to what you want and delivering results you’ll love.</p>{ /* What: About Body Paragraph Element. Why: The story turns to how clients are treated. How: This shows the second paragraph. */ }
 
-				<p className={ cssModObj.aboBodPar }>We serve women, men, and children of all ages. Our cozy salon is the kind of place where you'll leave looking great and feeling like you've caught up with an old friend.</p>{ /* What: About Body Paragraph Element. Why: The story ends with who the salon serves. How: This shows the third paragraph. */ }
+				<p className={ cssModObj.aboBodPar }>We serve women, men, and children of all ages. Our cozy salon is the kind of place where you’ll leave looking great and feeling like you’ve caught up with an old friend.</p>{ /* What: About Body Paragraph Element. Why: The story ends with who the salon serves. How: This shows the third paragraph. */ }
 
 				<a
 					className={` ${ cssModObj.butBasAnc }   ${ cssModObj.butBasAncPrimary } `}
