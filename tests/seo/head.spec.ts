@@ -146,9 +146,9 @@ for ( const [ souNamStr, souUrlStr ] of [ [ 'dev server', '/' ], [ 'production b
 		const rawTexStr = await ( await reqCotObj.get( souUrlStr ) ).text(); // What: Raw Text String. Why: The checks read the page the way a crawler without JavaScript does. How: This fetches the source's root path and reads its HTML.
 
 
-		expect( rawTexStr ).toContain( "<title>Hair Designs | Hair Salon in Carson's Corner, Missouri</title>" );                                                                                         // What: Raw Title Assertion. Why: The title has to be the full one, not a bare site name. How: This checks the HTML carries it.
+		expect( rawTexStr ).toContain( '<title>Hair Designs | Hair Salon in Carson’s Corner, Missouri</title>' );                                                                                         // What: Raw Title Assertion. Why: The title has to be the full one, not a bare site name. How: This checks the HTML carries it.
 		expect( rawTexStr.match( /<meta name='description'/g ) ).toHaveLength( 1 ); // What: Raw Description Assertion. Why: The page should carry exactly one description for crawlers to read. How: This counts the description tags in the HTML.
-		expect( rawTexStr ).toContain( "<meta name='description' content=\"Haircuts, color, perms, and styling by Juli Wilkerson and Keeli Bryan in Carson's Corner, Missouri. By appointment only.\"" ); // What: Raw Description Text Assertion. Why: Crawlers that never run scripts read the description from the raw page, so it has to hold the full text. How: This checks the raw HTML carries the description tag with its whole content.
+		expect( rawTexStr ).toContain( "<meta name='description' content='Haircuts, color, perms, and styling by Juli Wilkerson and Keeli Bryan in Carson’s Corner, Missouri. By appointment only.'" ); // What: Raw Description Text Assertion. Why: Crawlers that never run scripts read the description from the raw page, so it has to hold the full text. How: This checks the raw HTML carries the description tag with its whole content.
 
 
 	} );
@@ -167,10 +167,10 @@ test( 'the home page names the salon, its town, and its stylists', async ( { pag
 	const desConStr = await curPagObj.locator( 'meta[name="description"]' ).getAttribute( 'content' ) ?? ''; // What: Description Content String. Why: The description's wording and length are both checked. How: This reads the tag's content, or an empty string if it's missing.
 
 
-	await expect( curPagObj ).toHaveTitle( /^Hair Designs .*Carson's Corner, Missouri$/ ); // What: Title Assertion. Why: The title should lead with the salon and name its town. How: This checks it starts with the name and ends with the town.
+	await expect( curPagObj ).toHaveTitle( /^Hair Designs .*Carson’s Corner, Missouri$/ ); // What: Title Assertion. Why: The title should lead with the salon and name its town. How: This checks it starts with the name and ends with the town.
 
 	expect( ( await curPagObj.title() ).length ).toBeLessThanOrEqual( 60 );                         // What: Title Length Assertion. Why: Search listings and link cards cut long titles off. How: This keeps it to 60 characters or fewer.
-	expect( desConStr ).toContain( "Juli Wilkerson and Keeli Bryan in Carson's Corner, Missouri" ); // What: Description Stylists Assertion. Why: The summary should say who does the work and where. How: This checks the description names both stylists and the town.
+	expect( desConStr ).toContain( 'Juli Wilkerson and Keeli Bryan in Carson’s Corner, Missouri' ); // What: Description Stylists Assertion. Why: The summary should say who does the work and where. How: This checks the description names both stylists and the town.
 	expect( desConStr.length ).toBeGreaterThanOrEqual( 120 );                                       // What: Description Minimum Assertion. Why: Link preview checkers flag a description under 120 characters as short. How: This checks it runs at least 120 characters.
 	expect( desConStr.length ).toBeLessThanOrEqual( 125 );                                          // What: Description Maximum Assertion. Why: Phones cut a summary off around 125 characters. How: This checks it stays within that.
 
@@ -225,8 +225,8 @@ test( 'the structured data matches what the page shows', async ( { page : curPag
 
 
 	expect( pagTexStr ).toContain( '417-988-6239' );                                                               // What: Phone Shown Assertion. Why: The number in the data has to be visible on the page. How: This checks the page shows it.
-	expect( salNodObj.address ).toEqual( { '@type' : 'PostalAddress', addressCountry : 'US', addressLocality : "Carson's Corner", addressRegion : 'MO', postalCode : '65668', streetAddress : '24579 State Hwy 254' } ); // What: Address Assertion. Why: The data has to give the salon's exact street address. How: This checks every part of it.
-	expect( pagTexStr ).toContain( "24579 State Hwy 254 · Carson's Corner, Mo. 65668" );                           // What: Address Shown Assertion. Why: The address in the data has to be visible on the page. How: This checks the page shows it whole.
+	expect( salNodObj.address ).toEqual( { '@type' : 'PostalAddress', addressCountry : 'US', addressLocality : 'Carson’s Corner', addressRegion : 'MO', postalCode : '65668', streetAddress : '24579 State Hwy 254' } ); // What: Address Assertion. Why: The data has to give the salon's exact street address. How: This checks every part of it.
+	expect( pagTexStr ).toContain( '24579 State Hwy 254 · Carson’s Corner, Mo. 65668' );                           // What: Address Shown Assertion. Why: The address in the data has to be visible on the page. How: This checks the page shows it whole.
 	expect( [ salNodObj.openingHours, salNodObj.openingHoursSpecification ] ).toEqual( [ undefined, undefined ] ); // What: No Hours Assertion. Why: The salon works by appointment, so the data must not claim regular hours. How: This checks the salon node carries none.
 	expect( pagTexStr ).toContain( 'By Appointment' );                                                             // What: Appointment Shown Assertion. Why: The page has to say why no hours are listed. How: This checks it shows "By Appointment".
 	expect( salNodObj.priceRange ).toBe( '$20-100' );                                                              // What: Price Range Assertion. Why: Google's rich results ask a local business for its price range, and the salon's runs from $20 to $100. How: This checks the salon node gives it in Google's own range form.
@@ -297,7 +297,7 @@ test( 'the social preview tags are complete', async ( { page : curPagObj } ) => 
 
 
 	expect( Object.keys( socTagObj ) ).toEqual( expect.arrayContaining( SOC_KEY_ARR ) ); // What: Complete Tags Assertion. Why: A missing tag leaves part of the card blank. How: This checks every required key is present, allowing optional extras.
-	expect( [ socTagObj[ 'og:image' ], socTagObj[ 'og:url' ], socTagObj[ 'twitter:image' ] ] ).toEqual( [ `${ LIV_URL_STR }og-image-2.png`, LIV_URL_STR, `${ LIV_URL_STR }og-image-2.png` ] );     // What: Absolute URLs Assertion. Why: Scrapers can't resolve a relative address. How: This checks each URL tag names the live HTTPS address.
+	expect( [ socTagObj[ 'og:image' ], socTagObj[ 'og:url' ], socTagObj[ 'twitter:image' ] ] ).toEqual( [ `${ LIV_URL_STR }og-image-3.png`, LIV_URL_STR, `${ LIV_URL_STR }og-image-3.png` ] );     // What: Absolute URLs Assertion. Why: Scrapers can't resolve a relative address. How: This checks each URL tag names the live HTTPS address.
 	expect( [ socTagObj[ 'og:image:type' ], socTagObj[ 'og:image:width' ], socTagObj[ 'og:image:height' ] ] ).toEqual( [ 'image/png', '1200', '630' ] );                                           // What: Image Facts Assertion. Why: The tags have to describe the file they point at. How: This checks the type and size they give.
 	expect( [ socTagObj[ 'og:title' ], socTagObj[ 'twitter:title' ] ] ).toEqual( [ await curPagObj.title(), await curPagObj.title() ] );                                                           // What: Title Match Assertion. Why: A card should name the page the way its tab does. How: This checks both card titles match the page title.
 	expect( [ socTagObj[ 'og:description' ], socTagObj[ 'twitter:description' ] ] ).toEqual( Array( 2 ).fill( await curPagObj.locator( 'meta[name="description"]' ).getAttribute( 'content' ) ) ); // What: Description Match Assertion. Why: A card should sum the page up the way its search listing does. How: This checks both card descriptions match the page's description.
@@ -312,7 +312,7 @@ test( 'the social preview tags are complete', async ( { page : curPagObj } ) => 
 test( 'the social preview image is a 1,200x630 PNG under 300 KB', async ( { request : reqCotObj } ) => { // What: Preview Image Test. Why: The social tags promise a 1,200x630 card small enough for WhatsApp. How: This fetches the image, checks its byte count, and reads its size from the PNG's header.
 
 
-	const imaResObj = await reqCotObj.get( '/og-image-2.png' ); // What: Image Response Object. Why: The image has to exist where the tags point. How: This fetches it from the site.
+	const imaResObj = await reqCotObj.get( '/og-image-3.png' ); // What: Image Response Object. Why: The image has to exist where the tags point. How: This fetches it from the site.
 	const pngBufObj = await imaResObj.body();                   // What: PNG Buffer Object. Why: The image's size is written in its header. How: This reads the response bytes.
 
 
@@ -447,7 +447,7 @@ test( 'llms.txt sums up the salon as the page does', async ( { page : curPagObj,
 	expect( serTitArr ).toHaveLength( 6 );                                                 // What: Service Count Assertion. Why: An empty list would pass the loop below without checking a service. How: This checks the page has six cards.
 
 
-	for ( const finTexStr of [ ...serTitArr, ...Object.values( ARE_TAG_OBJ ) ] ) expect( llmTexStr.replaceAll( '’', "'" ) ).toContain( finTexStr.replaceAll( '’', "'" ) ); // What: Services And Areas Loop. Why: The file has to list every service and place the page does. How: This looks for each card's title and each area tag's text in the file.
+	for ( const finTexStr of [ ...serTitArr, ...Object.values( ARE_TAG_OBJ ) ] ) expect( llmTexStr ).toContain( finTexStr ); // What: Services And Areas Loop. Why: The file has to list every service and place the page does. How: This looks for each card's title and each area tag's text in the file.
 
 
 } );

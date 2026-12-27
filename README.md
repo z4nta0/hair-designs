@@ -32,7 +32,7 @@ npm run typecheck  # TypeScript across src/, the configs, tests/, and design/
 
 ```bash
 npm test                    # every suite
-npm run test:accessibility  # axe-core plus scripted keyboard, naming, reflow, and motion checks
+npm run test:accessibility  # axe-core plus scripted naming, form field, keyboard, reflow, and motion checks
 npm run test:interaction    # feedback on the reachable controls, the section links and skip link, the phone menu, and the form tooltip
 npm run test:production     # what only the build adds: the logo preload, the 404 page's own raw page, and asset caching, plus the room each logo holds
 npm run test:rendering      # full-page screenshots of each page state against approved baselines
@@ -50,7 +50,7 @@ npm run icons     # rebuilds favicon-2.svg, favicon.ico, the PNG icons, and appl
 npm run og-image  # rebuilds the 1,200x630 social preview card from design/og-image/card.html
 ```
 
-Both render through Playwright's Chromium and write into `public/`. Apps cache a shared link's preview for days or weeks, so when the card changes, give it a new filename in `design/og-image/render.mts` (it's `og-image-2.png` today) and update the tags in `index.html` and the SEO suite to match.
+Both render through Playwright's Chromium and write into `public/`. Apps cache a shared link's preview for days or weeks, so when the card changes, give it a new filename in `design/og-image/render.mts` (it's `og-image-3.png` today) and update the tags in `index.html` and the SEO suite to match.
 
 ## Build
 

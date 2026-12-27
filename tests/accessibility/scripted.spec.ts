@@ -21,19 +21,19 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers th
  * @summary
  * The accessibility checks axe-core can't make, run on every page state in
  * whichever engine the project runs. Names: every link and button in the
- * accessibility tree has a name, and no name carries a decorative glyph such
- * as an arrow, and the tree holds at least one link. Keyboard: a Tab walk
- * from the top of the page reaches at least one stop, the skip link first
- * where focus starts at the top, then reaches its end without getting
- * trapped, never moves backwards through the document, and lands only on
- * stops that are on screen, not covered by anything else, and visibly changed
- * by focus. Reflow: at 320px wide, WCAG's narrowest reflow
- * width, nothing scrolls sideways. Motion: with reduced motion requested, no
+ * accessibility tree has a name, no name carries a decorative glyph such as an
+ * arrow, a link that opens a new tab says so, and the tree holds at least one
+ * link. Fields: every shown text field has a label and placeholder text.
+ * Keyboard: a Tab walk from the top of the page reaches at least one stop, the
+ * skip link first where focus starts at the top, then reaches its end without
+ * getting trapped, never moves backwards through the document, and lands only
+ * on stops that are on screen, not covered by anything else, and visibly
+ * changed by focus. Reflow: at 320px wide, WCAG's narrowest reflow width,
+ * nothing scrolls sideways. Motion: with reduced motion requested, no
  * animation or transition longer than 1ms starts while the state opens, and
- * the page holds none once it has. The names,
- * keyboard, and motion checks list every problem they find, by element or
- * animation name, and the reflow check reports how far the page scrolls
- * sideways.
+ * the page holds none once it has. The names, keyboard, and motion checks list
+ * every problem they find, by element or animation name, and the reflow check
+ * reports how far the page scrolls sideways.
  *
  * Sections:
  *  - Constants
@@ -51,6 +51,7 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers th
 const GLY_DEC_REG = /[←↑→↓·•]/;                 // What: Glyph Decorative Regular Expression. Why: A decorative glyph inside a name is read aloud as noise, such as right arrow. How: This matches the arrows and dots a decorative glyph would add to a name.
 const REF_WID_NUM = 320;                        // What: Reflow Width Number. Why: WCAG's reflow criterion asks for no sideways scrolling at 320 CSS pixels, the width of 1,280px at 400% zoom. How: This is the viewport width the reflow check opens each state at.
 const SKI_LIN_STR = 'a "Skip to main content"'; // What: Skip Link String. Why: A page's first Tab stop should be its skip link, so a keyboard user can pass the bar at once. How: This is the skip link described the way stoInfFun describes a stop, its tag and then its text.
+const TAB_HIN_REG = /in a new tab\)/;           // What: Tab Hint Regular Expression. Why: A link that opens a new tab has to say so in its announced name. How: This matches the note's closing words, such as "(opens in a new tab)".
 const TAB_MAX_NUM = 80;                         // What: Tab Maximum Number. Why: A keyboard trap would otherwise keep the walk going forever. How: This caps the walk at far more Tab presses than the site has stops.
 
 // #endregion Constants
@@ -58,6 +59,82 @@ const TAB_MAX_NUM = 80;                         // What: Tab Maximum Number. Why
 
 
 // #region Helpers
+
+// #region fieProFun
+
+/**
+ * fieProFun = Field Problems Function
+ *
+ * @summary
+ * Reads the text fields the page is showing, its text areas and its inputs
+ * of a typed kind such as text, email, or search, and returns one line for
+ * each that has no label or no placeholder text. A field counts as shown
+ * when it's drawn with a size, isn't hidden or inert, and carries no tabindex
+ * that takes it out of the Tab order, so the turned-off contact form's fields
+ * are read too. It expects the state already open and settled. Adapted from
+ * pomme-deterre-eats' own check.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page whose fields are read.
+ *
+ * @returns A promise that resolves with one line per problem.
+ *
+ * @example
+ * ```ts
+ * fieProFun(page) // => [ 'input "conNamInp" has no placeholder text' ]
+ * ```
+ *
+*/
+
+async function fieProFun ( curPagObj : Page ) : Promise< string[] > {
+
+
+	return curPagObj.evaluate( () => { // What: Field Problems Return. Why: The fields have to be read where they're drawn, in the page. How: This runs the reading in the page and hands back its lines.
+
+
+		const TEX_TYP_ARR = [ 'email', 'number', 'password', 'search', 'tel', 'text', 'url' ]; // What: Text Type Array. Why: Only an input a person types words or numbers into takes placeholder text. How: This lists those input types.
+
+		const proLisArr : string[] = []; // What: Problem List Array. Why: Every problem found should be reported together. How: This collects one line per problem.
+
+
+		for ( const fieCurEle of document.querySelectorAll< HTMLInputElement | HTMLTextAreaElement >( 'input, textarea' ) ) { // What: Field Loop. Why: Every text field on the page is checked. How: This walks the page's inputs and text areas.
+
+
+			const isaTexBoo = fieCurEle instanceof HTMLTextAreaElement || TEX_TYP_ARR.includes( fieCurEle.type );                  // What: Is-A Text Boolean. Why: A checkbox, a radio button, and a hidden field take no placeholder. How: This is true for a text area and for an input of a typed kind.
+			const isaShoBoo = fieCurEle.getClientRects().length > 0 && fieCurEle.checkVisibility( { visibilityProperty : true } ); // What: Is-A Shown Boolean. Why: A field nobody can see isn't part of the form a visitor reads. How: This is true when the field is drawn with a size and isn't hidden.
+
+
+			if ( !isaTexBoo || !isaShoBoo || fieCurEle.tabIndex < 0 || fieCurEle.closest( '[inert]' ) ) continue; // What: Field Skip Guard. Why: Only the text fields a visitor is shown are judged. How: This moves on from any other kind of field, from one taken out of the Tab order, and from one inside an inert part of the page.
+
+
+
+			const fieNamStr = `${ fieCurEle.tagName.toLowerCase() } "${ fieCurEle.id || fieCurEle.name }"`;                                          // What: Field Name String. Why: A problem line has to say which field it's about. How: This joins the field's tag with its ID, or its name where it has no ID.
+			const hasLabBoo = fieCurEle.labels!.length > 0 || fieCurEle.hasAttribute( 'aria-label' ) || fieCurEle.hasAttribute( 'aria-labelledby' ); // What: Has Label Boolean. Why: Placeholder text never stands in for a field's label. How: This is true when a label element points at the field or it carries an accessible name of its own. // What: Non-Null Note. Why: A text input or a text area always has a labels list, which is null only for a hidden input. How: The guard above has already left hidden fields out.
+
+
+			if ( !hasLabBoo ) proLisArr.push( `${ fieNamStr } has no label` ); // What: Label Problem Push. Why: A field without a label is a problem. How: This adds its line.
+
+
+
+			if ( !fieCurEle.placeholder.trim() ) proLisArr.push( `${ fieNamStr } has no placeholder text` ); // What: Placeholder Problem Push. Why: Every text field shows an example or a hint. How: This adds a line for a field whose placeholder is missing or blank.
+
+
+		}
+
+
+
+		return proLisArr; // What: Problem Lines Return. Why: The test prints whatever was found. How: This hands back every line collected.
+
+
+	} );
+
+
+}
+
+// #endregion fieProFun
+
+
 
 // #region namProFun
 
@@ -67,8 +144,9 @@ const TAB_MAX_NUM = 80;                         // What: Tab Maximum Number. Why
  * @summary
  * Reads the page's accessibility tree, the same tree a screen reader reads,
  * and returns a problem for every link or button with no name, and for every
- * one whose name contains a decorative glyph that should have been hidden,
- * plus one when the tree holds no link at all, so a page that failed to render
+ * one whose name contains a decorative glyph that should have been hidden, for
+ * every shown link that opens a new tab without saying so in its name, plus
+ * one when the tree holds no link at all, so a page that failed to render
  * can't pass with nothing to check. Elements hidden from assistive technology
  * don't appear in the tree, so the decorative elements hidden from it are
  * never counted.
@@ -93,6 +171,7 @@ async function namProFun ( curPagObj : Page ) : Promise< string[] > {
 	const ariSnaStr = await curPagObj.locator( 'body' ).ariaSnapshot();                             // What: ARIA Snapshot String. Why: The accessibility tree shows each control's role and announced name. How: This reads the body's tree as text, one node per line.
 	const conLinArr = ariSnaStr.match( /- (link|button)\b[^\n]*/g ) || [];                          // What: Control Line Array. Why: Only links and buttons are checked here. How: This keeps every tree line for one of those roles.
 	const linCouNum = conLinArr.filter( ( conLinStr ) => conLinStr.startsWith( '- link' ) ).length; // What: Link Count Number. Why: Every state has links, so a tree with none means the page never rendered them. How: This counts the tree lines whose role is link.
+	const tabLinArr = await curPagObj.locator( 'a[target="_blank"]' ).all();                        // What: Tab Link Array. Why: A link that opens a new tab has to say so in its name. How: This lists every link with a blank target.
 
 	const proLisArr : string[] = []; // What: Problem List Array. Why: Every problem should be reported, not just the first. How: This collects them.
 
@@ -106,6 +185,23 @@ async function namProFun ( curPagObj : Page ) : Promise< string[] > {
 		if ( !conNamStr.trim() ) proLisArr.push( `${ conLinStr } has no name` ); // What: Missing Name Check. Why: A control with no name is announced as just its role. How: This records the line when its name is empty.
 
 		else if ( GLY_DEC_REG.test( conNamStr ) ) proLisArr.push( `${ conLinStr } has a decorative glyph in its name` ); // What: Glyph Name Check. Why: A decorative arrow in a name is read aloud. How: This records the line when its name contains one.
+
+
+	}
+
+
+
+	for ( const tabLinObj of tabLinArr ) { // What: Tab Link Loop. Why: Each new tab link is judged on its own. How: This reads each shown link's announced name and records one that doesn't mention the new tab.
+
+
+		if ( !await tabLinObj.isVisible() ) continue; // What: Hidden Link Guard. Why: A link out of sight, such as one in the closed phone menu, isn't announced. How: This skips it.
+
+
+
+		const tabSnaStr = ( await tabLinObj.ariaSnapshot() ).split( '\n' )[ 0 ]; // What: Tab Snapshot String. Why: The link's own tree line holds its role and announced name. How: This reads the link's tree and keeps its first line.
+
+
+		if ( tabSnaStr.startsWith( '- link' ) && !TAB_HIN_REG.test( tabSnaStr ) ) proLisArr.push( `${ tabSnaStr } opens a new tab without saying so` ); // What: Tab Hint Check. Why: A screen reader user should know before a new tab opens. How: This records a link whose tree line names it without the note.
 
 
 	}
@@ -462,6 +558,18 @@ for ( const staRecObj of STA_REC_ARR ) { // What: State Test Loop. Why: Every ch
 		await opeStaFun( curPagObj, staRecObj ); // What: State Open Call. Why: The tree should be read with the state settled. How: This loads and settles it.
 
 		expect( await namProFun( curPagObj ) ).toEqual( [] ); // What: No Name Problems Assertion. Why: The state passes only with clean names. How: This compares the problems with an empty list, so a failure prints each one.
+
+
+	} );
+
+
+
+	test( `${ staRecObj.ideStr } gives every shown text field a label and placeholder text`, async ( { page : curPagObj } ) => { // What: Field Test. Why: An empty form should show what each box expects, and name each box for screen readers. How: This opens the state, reads its shown text fields, and fails on any missing a label or placeholder text.
+
+
+		await opeStaFun( curPagObj, staRecObj ); // What: State Open Call. Why: The check should see the state settled. How: This loads and settles it.
+
+		expect( await fieProFun( curPagObj ) ).toEqual( [] ); // What: No Field Problems Assertion. Why: The state passes only when every shown text field has both. How: This compares the problem lines with an empty list, so a failure prints each one.
 
 
 	} );

@@ -414,7 +414,7 @@ function NavBarCom () : React.JSX.Element {
 
 							</svg>
 
-							Find us on Facebook
+							Find us on Facebook<span className={ cssModObj.visHidSpa }> (opens in a new tab)</span>{ /* What: Visually Hidden Span Element. Why: A screen reader user should know the link leaves this tab before following it. How: This adds the note to the link's announced name without showing it. */ }
 
 
 						</a>

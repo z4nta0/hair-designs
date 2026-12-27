@@ -61,7 +61,7 @@ treatment. The `author` meta names the business itself.
   README ends with the Ko-fi Support section and then the License section.
   The client grant is custom wording, worth a lawyer's look before relying on
   it.
-- **Social preview and icons** (done 2026-10-12): `public/og-image-2.png`, a
+- **Social preview and icons** (done 2026-10-12): `public/og-image-3.png`, a
   1,200x630 PNG of about 53 KB, rendered from `design/og-image/card.html` by
   `npm run og-image`: the hero logo panel's navy stripes, the logo, "Hair
   Designs" in Playfair Display with "Designs" in light rose italic, "Juli
@@ -70,8 +70,9 @@ treatment. The `author` meta names the business itself.
   lands within 10%), all inside the center 630px square, with the bar's rose
   line along the foot. The stylists' line was added at the user's request
   (their choice of two mockups), which took the logo down one rhythm step to
-  about 183px; the first card was `og-image.png`, and the new name keeps apps
-  from showing their cached copy of it. A PNG rather than a
+  about 183px; the first card was `og-image.png`, and `og-image-2.png` replaced it; the
+  card became `og-image-3.png` on 2026-12-27, when its text took a curly
+  apostrophe. Each new name keeps apps from showing their cached copy. A PNG rather than a
   JPEG, since the card is flat stripes, line art, and text. `index.html`
   carries every Open Graph and Twitter tag (no `twitter:site`, since there's
   no X account), `theme-color` in the bar's navy, and the full icon set:
@@ -148,6 +149,13 @@ Built 2026-10-12 (`90d30fb`).
   designed contact form and the tooltip and legend explain it's off, and
   the quote's sign-off keeps its em dash under the user-level copy rules'
   attribution exception.
+- **Curly marks** (switched 2026-12-27, under the user-level copy rules; all
+  six font files have them): everything a visitor reads or hears, the tags,
+  structured data, `llms.txt`, and the preview card included, uses curly
+  quotes and apostrophes. The service select's `Men's Cut` value stays
+  straight, since it's a form value rather than copy.
+- **Example details** (2026-12-27): the email field's placeholder is a
+  reserved address, `jane@example.com`.
 
 ## Type scale
 Decided 2026-10-12: the root is 68.75% (11px) on every viewport, as in the
@@ -462,7 +470,8 @@ be scrolled into view.
 - `npm run test:accessibility`: the pre-commit accessibility scan. axe-core
   checks each state against WCAG 2.2 A and AA plus best practices
   (`axe.spec.ts`), and scripted checks (`scripted.spec.ts`) cover link and
-  button names, a Tab walk (order, traps, focus on screen, uncovered, and
+  button names (a new tab link's note included), each shown text field's label
+  and placeholder, a Tab walk (order, traps, focus on screen, uncovered, and
   visible), reflow at 320px, and motion under reduced motion. axe's "needs
   review" results are printed and attached to the report rather than failing
   the run.
