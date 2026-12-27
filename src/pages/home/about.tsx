@@ -85,7 +85,9 @@ function AboSecCom () : React.JSX.Element {
 						<img
 							className={ cssModObj.aboLogIma }
 
+							height='220' // What: Intrinsic Size Note. Why: The card shouldn't shift while the logo loads. How: This matches the SVG's 220 by 220 viewBox, which the stylesheet scales to the logo's own width.
 							src={ logSvgUrl }
+							width='220' // What: Intrinsic Size Note. Why: The card shouldn't shift while the logo loads. How: This matches the SVG's 220 by 220 viewBox, which the stylesheet scales to the logo's own width.
 
 							alt='Hair Designs logo of a BOHO arrow and flower arrangement'
 						/>{ /* What: About Logo Image Element. Why: The card opens with the logo. How: This shows it above the names. */ }

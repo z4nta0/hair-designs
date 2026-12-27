@@ -20,11 +20,11 @@ import { fileURLToPath } from 'node:url';         // What: File URL To Path. Why
  * nothing about the others. Each suite lives in its own folder under tests/,
  * the accessibility suite being the one the pre-commit check runs. Playwright
  * starts the Vite dev server on port 5191, and builds the site and serves it
- * with vite preview on 5202 for the security and SEO suites, and stops both
- * afterwards, so a dev server already running on the usual 5173 is never
- * touched. Reports and failure screenshots land in tests/output, which git
- * ignores, while the rendering suite's approved screenshots live in
- * tests/rendering/baselines and are committed.
+ * with vite preview on 5202 for the checks of what ships, such as the security
+ * suite, and stops both afterwards, so a dev server already running on the
+ * usual 5173 is never touched. Reports and failure screenshots land in
+ * tests/output, which git ignores, while the rendering suite's approved
+ * screenshots live in tests/rendering/baselines and are committed.
  *
  * Sections:
  *  - Constants
@@ -50,9 +50,10 @@ const ENG_NAM_ARR = [ // What: Engine Name Array. Why: Every suite runs in all t
 
 
 
-const PRE_URL_STR = 'http://localhost:5202';                           // What: Preview URL String. Why: The security suite loads the production build, since the dev server injects inline scripts the security policy would block. How: This is the address the preview server answers on.
+const PRE_SUI_ARR = [ 'production', 'security' ];                      // What: Preview Suite Array. Why: These suites check what ships, which the dev server doesn't serve. How: Each entry names a suite whose pages open from the preview.
+const PRE_URL_STR = 'http://localhost:5202';                           // What: Preview URL String. Why: Some checks need the production build, since the dev server lacks what the build adds and injects inline scripts the security policy would block. How: This is the address the preview server answers on.
 const ROO_DIR_STR = fileURLToPath( new URL( '..', import.meta.url ) ); // What: Root Directory String. Why: Both servers must run from the repo root, where vite.config.ts lives. How: This resolves the folder above tests/.
-const SER_URL_STR = 'http://localhost:5191';                           // What: Server URL String. Why: Every suite but the security suite opens the site from the dev server. How: This is the address Playwright waits on and the baseURL of every project but the security ones.
+const SER_URL_STR = 'http://localhost:5191';                           // What: Server URL String. Why: Every suite PRE_SUI_ARR leaves out opens its pages from the dev server. How: This is the address Playwright waits on and those suites' baseURL.
 
 
 
@@ -61,6 +62,7 @@ const SUI_NAM_ARR = [ // What: Suite Name Array. Why: Each suite lives in its ow
 
 	'accessibility', // What: Accessibility Suite. Why: The pre-commit accessibility scan runs from here. How: This names tests/accessibility.
 	'interaction',   // What: Interaction Suite. Why: The site's interactive behavior is checked from here. How: This names tests/interaction.
+	'production',    // What: Production Suite. Why: What only a build adds to the page is checked from here. How: This names tests/production.
 	'rendering',     // What: Rendering Suite. Why: Each page state is compared with its approved screenshot from here. How: This names tests/rendering.
 	'responsive',    // What: Responsive Suite. Why: Each page is measured across screen widths from here. How: This names tests/responsive.
 	'security',      // What: Security Suite. Why: The site's security policy, its build, and its dependencies are checked from here. How: This names tests/security.
@@ -85,11 +87,11 @@ const PLA_CON_OBJ = defineConfig({ // What: Playwright Config Object. Why: Playw
 		name      : `${ suiNamStr }-${ engNamStr }`, // What: Name. Why: A failure has to say which suite and engine it came from. How: This names the project after both.
 		testMatch : `${ suiNamStr }/**/*.spec.ts`,   // What: Test Match. Why: Each suite lives in its own folder. How: This runs every spec in the suite's folder under tests/.
 
-		use : { // What: Use. Why: The project has to launch its own engine, and the security suite its own server. How: This sets the browser it runs in, which build of it, and the server its pages open from.
+		use : { // What: Use. Why: The project has to launch its own engine, and open the server its suite checks. How: This sets the browser it runs in, which build of it, and the server its pages open from.
 
 
-			baseURL     : suiNamStr === 'security' ? PRE_URL_STR : SER_URL_STR, // What: Base URL. Why: The security suite loads its pages from the production build, while every other project's pages come from the dev server. How: This points each project's page.goto at its server.
-			browserName : engNamStr,                                            // What: Browser Name. Why: Each project runs in one engine. How: This names it.
+			baseURL     : PRE_SUI_ARR.includes( suiNamStr ) ? PRE_URL_STR : SER_URL_STR, // What: Base URL. Why: Some suites check the production build, while the rest check the dev server. How: This points each project's page.goto at its server.
+			browserName : engNamStr,                                                     // What: Browser Name. Why: Each project runs in one engine. How: This names it.
 
 			...( engNamStr === 'chromium' ? { channel : 'chromium' } : {} ) // What: Chromium Channel Spread. Why: Playwright's default headless shell for Chromium sometimes opened a Ctrl or middle click's new tab without reporting it, failing about 1 run in 10 in reese-roofing, while Chrome's full headless mode reported it every time. How: This runs the Chromium projects in that full mode and leaves the other engines as they are.
 
@@ -121,7 +123,7 @@ const PLA_CON_OBJ = defineConfig({ // What: Playwright Config Object. Why: Playw
 	webServer : [ // What: Web Server. Why: The suites need the site running, without touching any dev server already open. How: This starts the dev server and the production preview, each on its own strict port from the repo root, and stops both when the run ends.
 
 
-		{ // What: Dev Server. Why: Every suite but the security suite opens the site as it's developed. How: This starts Vite's dev server on 5191.
+		{ // What: Dev Server. Why: Most suites check the site as it's developed. How: This starts Vite's dev server on 5191.
 
 
 			command             : 'npx vite --port 5191 --strictPort', // What: Command. Why: A strict port fails loudly instead of drifting onto another server's port. How: This starts the Vite dev server on 5191.
@@ -133,7 +135,7 @@ const PLA_CON_OBJ = defineConfig({ // What: Playwright Config Object. Why: Playw
 
 		},
 
-		{ // What: Preview Server. Why: The security and SEO suites read what ships, and the dev server's inline scripts would break the strict policy. How: This builds the site and serves the build on 5202.
+		{ // What: Preview Server. Why: Some checks read what ships, and the dev server's inline scripts would break the strict policy. How: This builds the site and serves the build on 5202.
 
 
 			command             : 'npm run build && npx vite preview --port 5202 --strictPort', // What: Command. Why: The preview serves only a fresh build, and a strict port fails loudly. How: This builds the site, then serves dist/ on 5202.
